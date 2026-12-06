@@ -17,7 +17,8 @@ Base limpia, ligera y documentada para **Arch Linux + Hyprland (Lua v0.57+)** co
   - **SwayNC**: centro de control esmerilado (`Super+N`) con sliders de volumen/brillo y fila única de 5 accesos rápidos.
   - **Terminal y apps**: **Kitty** traslúcida, **Starship**, **btop** (`twilight-glass`), **Fastfetch** y acentos **GTK3/GTK4**.
 - **Productividad Wayland**:
-  - **CopyQ + `wtype`**: historial con miniaturas (`Super+V`) y auto-pegado directo al pulsar `Enter`.
+  - **CopyQ + `wtype`**: historial con miniaturas (`Super+V`, tope `50` ítems / `10 MB` máx. y tarjetas compactas para scroll fluido sin saltos) y auto-pegado directo al pulsar `Enter`.
+  - **SwayNC (`Super+N` / `Super+Shift+N`)**: centro de control en RAM sin acumulación en disco, avisos `Low` efímeros (`transient`) y limpieza rápida con `Super+Shift+N`.
   - **Chromium Wayland**: flag `--ozone-platform-hint=auto` para compartir pantalla correctamente vía `xdg-desktop-portal-hyprland`.
 - **Optimización de RAM, disco y energía**:
   - `zram` con compresión `zstd` + `vm.swappiness=180`.
@@ -73,14 +74,14 @@ Clona el repo y pídele a tu IA (Claude Code, Codex, Antigravity, etc.):
    ```
 4. **Revisar atajos principales (`Super` = tecla Windows)**:
    - `Super+Enter` terminal · `Super+S` terminal desplegable · `Super+D` apps · `Super+R` comandos · `Super+Tab` ventanas
-   - `Super+V` portapapeles · `Super+N` centro de control · `Super+L` bloquear · `Super+X` energía/wallpaper
+   - `Super+V` portapapeles · `Super+N` centro de control (`Super+Shift+N` limpiar) · `Super+L` bloquear · `Super+X` energía/wallpaper
    - `Print` captura región · `Shift+Print` captura completa · `Super+Q` cerrar · `Super+Shift+Q` matar árbol completo · `Super+K` cerrar procesos en 2do plano · `Super+Space` flotar
 
 ---
 
 ## Hardware específico y repos opcionales
 
-- **Hardware de laptop (`system/optional-hardware/`):** los parches exclusivos (límites térmicos/eléctricos **Intel RAPL** o corrección de **Realtek ALC236 Auto-Mute**) están **separados** y **no se aplican por defecto** para no afectar equipos AMD, NVIDIA o de escritorio.
+- **Hardware de laptop (`system/optional-hardware/`):** los parches exclusivos (límites térmicos/eléctricos **Intel RAPL**, corrección **Realtek ALC236 Auto-Mute** o regla **`uvcvideo` para webcams USB**) están **separados** y **no se aplican por defecto** para no afectar equipos AMD, NVIDIA o de escritorio.
 - **BlackArch selectivo, `[multilib]` x86 y `x86-64-v3` (`docs/blackarch-y-repos.md`):** consulta [docs/blackarch-y-repos.md](docs/blackarch-y-repos.md) si quieres añadir herramientas de seguridad bajo demanda o compatibilidad de 32 bits sin romper la ligereza de la base.
 
 ## Estructura del repositorio
@@ -94,5 +95,5 @@ Clona el repo y pídele a tu IA (Claude Code, Codex, Antigravity, etc.):
 ├── scripts/                    # power-menu, kill-active-tree, rofi-kill, ptmouse.py, copyq-autopaste
 ├── system/greetd/              # ReGreet + Cage + PAM (gnome-keyring)
 ├── system/optimization/        # zram + swappiness=180, oomd app.slice, UPower 5%, journald 150M, fstrim, Chromium Wayland
-└── system/optional-hardware/   # Fixes opcionales aislados (Intel RAPL / Realtek ALC236)
+└── system/optional-hardware/   # Fixes opcionales aislados (Intel RAPL / Realtek ALC236 / Webcam UVC)
 ```

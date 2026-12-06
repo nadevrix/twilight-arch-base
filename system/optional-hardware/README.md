@@ -10,3 +10,7 @@ These scripts are **NOT** applied automatically because they target specific lap
 ## 2. `hp-alc236-audio/` (Realtek ALC236 silent speaker / false jack bug)
 - Disables ALSA `Auto-Mute Mode` and unmutes `Speaker`/`Headphone`/`Master` on `hw:0`.
 - Only use if your laptop boots with analog speakers muted when nothing is plugged into the 3.5mm jack.
+
+## 3. `usb-camera/` (Laptop UVC webcam dropouts / autosuspend heating)
+- Prevents the Linux `uvcvideo` driver from re-enabling USB `autosuspend` (`power/control=auto`) when binding after boot.
+- See `usb-camera/README.md` before applying (depends on `lsusb` webcam type; Intel IPU6/MIPI cameras may instead need `pipewire-libcamera`).

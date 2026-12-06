@@ -131,6 +131,7 @@ hl.bind(mod .. " + SPACE",          hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mod .. " + J",              hl.dsp.layout("togglesplit"))
 hl.bind(mod .. " + L",              hl.dsp.exec_cmd("hyprlock"))
 hl.bind(mod .. " + N",              hl.dsp.exec_cmd("swaync-client -t -sw"))
+hl.bind(mod .. " + SHIFT + N",      hl.dsp.exec_cmd('swaync-client -C && notify-send -u low "Notifications" "Cleared"'))
 hl.bind(mod .. " + X",              hl.dsp.exec_cmd(bin .. "/power-menu"))
 hl.bind(mod .. " + SHIFT + E",      hl.dsp.exit())
 
@@ -255,7 +256,7 @@ hl.window_rule({
     name   = "copyq-float",
     match  = { class = "^com\\.github\\.hluk\\.copyq$" },
     float  = true,
-    size   = "55% 60%",
+    size   = "58% 72%",
     center = true,
 })
 

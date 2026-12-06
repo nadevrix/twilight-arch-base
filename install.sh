@@ -96,6 +96,13 @@ else
     echo 'color_theme = "twilight-glass"' > "$HOME/.config/btop/btop.conf"
 fi
 
+if [[ ! -e "$HOME/.config/copyq/copyq.conf" ]]; then
+    install -D -m 644 "$REPO_ROOT/system/optimization/copyq-defaults.conf" "$HOME/.config/copyq/copyq.conf"
+elif ! pgrep -x copyq >/dev/null 2>&1; then
+    cp -f "$HOME/.config/copyq/copyq.conf" "$HOME/.config/copyq/copyq.conf.bak"
+    install -D -m 644 "$REPO_ROOT/system/optimization/copyq-defaults.conf" "$HOME/.config/copyq/copyq.conf"
+fi
+
 systemctl --user enable --now swaync.service >/dev/null 2>&1 || true
 systemctl --user daemon-reload >/dev/null 2>&1 || true
 

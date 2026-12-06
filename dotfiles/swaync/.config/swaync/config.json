@@ -30,6 +30,12 @@
   "hide-on-clear": false,
   "hide-on-action": true,
   "text-empty": "No notifications",
+  "notification-visibility": {
+    "transient-low": {
+      "state": "transient",
+      "urgency": "Low"
+    }
+  },
   "widgets": [
     "title",
     "dnd",

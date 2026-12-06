@@ -1,0 +1,7 @@
+# Disable USB autosuspend for internal UVC webcams AFTER uvcvideo binds.
+# Linux uvcvideo calls usb_enable_autosuspend() when probing the interface,
+# overriding earlier ACTION=="add" rules on the parent usb_device or rules < 60-.
+ACTION=="add|bind", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_interface", DRIVER=="uvcvideo", ATTRS{removable}=="fixed", RUN+="/bin/sh -c 'test -w %S%p/../power/control && echo on > %S%p/../power/control'"
+
+# If your webcam reports ATTRS{removable}=="unknown" or you want to scope to a specific USB ID from `lsusb`:
+# ACTION=="add|bind", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_interface", DRIVER=="uvcvideo", ATTRS{idVendor}=="XXXX", ATTRS{idProduct}=="YYYY", RUN+="/bin/sh -c 'test -w %S%p/../power/control && echo on > %S%p/../power/control'"
