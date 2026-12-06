@@ -18,6 +18,7 @@ inter-font
 jq
 kitty
 kitty-terminfo
+libnotify
 network-manager-applet
 networkmanager
 noto-fonts
@@ -43,6 +44,7 @@ waybar
 wireplumber
 wl-clipboard
 wtype
+xdg-desktop-portal-gtk
 xdg-desktop-portal-hyprland
 xdg-user-dirs
 zram-generator

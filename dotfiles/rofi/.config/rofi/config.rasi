@@ -59,7 +59,7 @@ prompt {
 }
 
 entry {
-    placeholder: "Buscar aplicación o comando…";
+    placeholder: "Search apps or commands…";
     placeholder-color: @muted;
 }
 

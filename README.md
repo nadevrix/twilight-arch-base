@@ -57,3 +57,16 @@ Clona el repo y pídele a tu IA (Claude Code, Codex, Antigravity, etc.):
 ## Hardware específico (`system/optional-hardware/`)
 
 Los parches exclusivos de laptop (como límites térmicos/eléctricos **Intel RAPL** o corrección de **Realtek ALC236 Auto-Mute**) están **separados** en `system/optional-hardware/` y **no se aplican por defecto** para no afectar equipos AMD, NVIDIA o de escritorio.
+
+## Estructura del repositorio
+
+```text
+├── AGENTS.md / CLAUDE.md       # Instrucciones para que una IA adapte drivers y hardware
+├── assets/                     # Wallpapers crepusculares y avatar neutral
+├── dotfiles/                   # Configs modularizadas para GNU stow (hypr, waybar, rofi, swaync, kitty, ...)
+├── packages/                   # core-desktop.txt (base mínima) y optional-tools.txt (CLI/navegadores)
+├── scripts/                    # power-menu, kill-active-tree, rofi-kill, ptmouse.py, copyq-autopaste
+├── system/greetd/              # ReGreet + Cage + PAM (gnome-keyring)
+├── system/optimization/        # zram + swappiness=180, oomd app.slice, UPower 5%, Chromium Wayland
+└── system/optional-hardware/   # Fixes opcionales aislados (Intel RAPL / Realtek ALC236)
+```

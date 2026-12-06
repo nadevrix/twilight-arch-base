@@ -5,6 +5,10 @@ set -euo pipefail
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BACKUP_DIR="$HOME/.config-backup-$(date +%Y%m%d-%H%M%S)"
 
+for cmd in stow python3; do
+    command -v "$cmd" >/dev/null 2>&1 || { echo "Missing required tool '$cmd'. Install packages/core-desktop.txt first." >&2; exit 1; }
+done
+
 echo "==> Installing assets and helper scripts"
 mkdir -p "$HOME/.local/share/wallpapers" "$HOME/.local/bin" "$HOME/.config/systemd/user/app.slice.d"
 cp -f "$REPO_ROOT/assets/wallpapers/twilight-desktop.png" "$HOME/.local/share/wallpapers/twilight-desktop.png"
@@ -87,6 +91,9 @@ fi
 
 if [[ -f "$HOME/.config/btop/btop.conf" ]]; then
     sed -i 's/^color_theme = .*/color_theme = "twilight-glass"/' "$HOME/.config/btop/btop.conf" || true
+else
+    mkdir -p "$HOME/.config/btop"
+    echo 'color_theme = "twilight-glass"' > "$HOME/.config/btop/btop.conf"
 fi
 
 systemctl --user enable --now swaync.service >/dev/null 2>&1 || true
