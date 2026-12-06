@@ -1,0 +1,13 @@
+7zip
+bat
+btop
+chromium
+eza
+fastfetch
+firefox
+lsof
+neovim
+starship
+yazi
+zathura
+zathura-pdf-mupdf

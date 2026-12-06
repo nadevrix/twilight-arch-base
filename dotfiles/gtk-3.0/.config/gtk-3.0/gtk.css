@@ -1,0 +1,10 @@
+/* Acento Twilight Slate Glass para GTK3 (Thunar, CopyQ, selectores) */
+@define-color accent_color #7aa2f7;
+@define-color accent_bg_color #3b6fd8;
+@define-color accent_fg_color #ffffff;
+
+selection,
+*:selected {
+    background-color: #3b6fd8;
+    color: #ffffff;
+}

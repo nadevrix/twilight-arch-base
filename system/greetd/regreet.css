@@ -1,0 +1,175 @@
+/* ReGreet — Minimal Glass Editorial */
+window {
+    background-color: #0b0d12;
+    color: #f4f5f8;
+    font-family: "Inter", sans-serif;
+}
+
+picture {
+    filter: brightness(0.95) contrast(1.02);
+}
+
+/* Tarjetas traslúcidas (base compacta para el reloj; tarjeta central amplia vía > box) */
+frame.background {
+    background-color: rgba(14, 16, 22, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 16px;
+    box-shadow: 0 20px 56px rgba(0, 0, 0, 0.65);
+    padding: 8px 20px;
+}
+
+frame.background > box {
+    padding: 18px 12px;
+}
+
+/* Reloj superior minimalista tipo notch */
+frame.background > label {
+    color: #e2e8f0;
+    font-size: 13px;
+    font-weight: 500;
+    margin: 0;
+    padding: 0;
+}
+
+/* Botones inferiores (Reboot / Power Off) */
+overlay > box > box:last-child {
+    margin-bottom: 20px;
+}
+
+overlay > box > box:last-child button {
+    background-color: rgba(14, 16, 22, 0.68);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    padding: 7px 18px;
+}
+
+/* Entradas de texto y selector */
+entry,
+combobox button,
+dropdown button {
+    background-color: rgba(255, 255, 255, 0.06);
+    color: #f4f5f8;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 10px;
+    padding: 8px 12px;
+    min-height: 22px;
+    outline: none;
+    box-shadow: none;
+}
+
+entry:focus,
+entry:focus-within,
+combobox button:focus,
+dropdown button:focus {
+    background-color: rgba(255, 255, 255, 0.09);
+    border-color: rgba(241, 245, 249, 0.55);
+    box-shadow: 0 0 0 1px rgba(241, 245, 249, 0.25);
+    outline: none;
+}
+
+/* Botones generales */
+button {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #e2e8f0;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 10px;
+    padding: 8px 16px;
+    font-weight: 500;
+    outline: none;
+    box-shadow: none;
+}
+
+button:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.24);
+}
+
+button:focus,
+button:focus-visible {
+    outline: none;
+    border-color: rgba(241, 245, 249, 0.50);
+    box-shadow: 0 0 0 1px rgba(241, 245, 249, 0.25);
+}
+
+/* Botón principal Login en blanco alabastro de alto contraste */
+button.suggested-action {
+    background-color: #f1f5f9;
+    border-color: #f1f5f9;
+    color: #0b0d12;
+    font-weight: 600;
+}
+
+button.suggested-action:hover {
+    background-color: #ffffff;
+    border-color: #ffffff;
+    color: #09090b;
+}
+
+button.suggested-action:focus,
+button.suggested-action:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35);
+}
+
+/* Barra de estado inferior (anula azul por defecto de Adwaita) */
+infobar {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+infobar > revealer > box,
+infobar.info > revealer > box,
+infobar.question > revealer > box {
+    background-color: rgba(14, 16, 22, 0.68);
+    background-image: none;
+    color: #cbd5e1;
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    border-radius: 999px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    padding: 6px 16px;
+}
+
+infobar.warning > revealer > box {
+    background-color: rgba(34, 24, 12, 0.85);
+    background-image: none;
+    border: 1px solid rgba(245, 158, 11, 0.40);
+    border-radius: 999px;
+    color: #fde68a;
+}
+
+infobar.error > revealer > box {
+    background-color: rgba(40, 14, 18, 0.88);
+    background-image: none;
+    border: 1px solid rgba(239, 68, 68, 0.55);
+    border-radius: 999px;
+    color: #fecaca;
+}
+
+infobar label {
+    color: inherit;
+    font-size: 12px;
+}
+
+/* Popups y etiquetas */
+popover contents {
+    background-color: #12151d;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 12px;
+    color: #f4f5f8;
+}
+
+label {
+    color: #94a3b8;
+}
+
+frame.background > box > label:first-child {
+    color: #f8fafc;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+button label {
+    color: inherit;
+}

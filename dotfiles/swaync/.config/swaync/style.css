@@ -1,0 +1,156 @@
+/* SwayNC — Twilight Control Center (cristal oscuro minimal) */
+@import url("/etc/xdg/swaync/style.css");
+
+:root {
+  --cc-bg: rgba(14, 17, 23, 0.78);
+  --noti-border-color: rgba(255, 255, 255, 0.11);
+  --noti-bg: 24, 28, 38;
+  --noti-bg-alpha: 0.72;
+  --noti-bg-darker: rgba(14, 17, 23, 0.85);
+  --noti-bg-hover: rgba(255, 255, 255, 0.10);
+  --noti-bg-focus: rgba(255, 255, 255, 0.12);
+  --noti-close-bg: rgba(255, 255, 255, 0.08);
+  --noti-close-bg-hover: #f87171;
+  --text-color: #f1f5f9;
+  --text-color-disabled: #94a3b8;
+  --bg-selected: #7aa2f7;
+  --border: 1px solid rgba(255, 255, 255, 0.11);
+  --border-radius: 12px;
+  --font-size-body: 13px;
+  --font-size-summary: 14px;
+}
+
+* {
+  font-family: "Inter", "JetBrainsMono Nerd Font", sans-serif;
+}
+
+.control-center {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.55);
+}
+
+.widget-title {
+  font-weight: 600;
+  font-size: 14px;
+  color: #f8fafc;
+  margin: 10px 12px 4px 12px;
+}
+
+.widget-title > button {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 8px;
+  color: #cbd5e1;
+  font-size: 12px;
+  padding: 4px 10px;
+}
+
+.widget-title > button:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+.widget-dnd {
+  margin: 4px 12px;
+  padding: 7px 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 11px;
+  font-size: 13px;
+}
+
+.widget-dnd > switch {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+}
+
+.widget-dnd > switch:checked {
+  background: #7aa2f7;
+}
+
+.widget-volume,
+.widget-backlight {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 11px;
+  margin: 4px 12px;
+  padding: 7px 12px;
+}
+
+.widget-volume label,
+.widget-backlight label {
+  font-family: "JetBrainsMono Nerd Font", monospace;
+  color: #cbd5e1;
+  margin-right: 8px;
+}
+
+scale trough {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  min-height: 6px;
+}
+
+scale trough highlight {
+  background: #7aa2f7;
+  border-radius: 999px;
+}
+
+scale slider {
+  background: #f8fafc;
+  border-radius: 999px;
+  min-width: 14px;
+  min-height: 14px;
+}
+
+.widget-buttons-grid {
+  margin: 6px 12px;
+  padding: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 12px;
+}
+
+.widget-buttons-grid flowboxchild > button {
+  font-family: "JetBrainsMono Nerd Font", monospace;
+  font-size: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #cbd5e1;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  padding: 8px;
+  margin: 3px;
+}
+
+.widget-buttons-grid flowboxchild > button:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+.widget-buttons-grid flowboxchild > button.toggle:checked {
+  background: rgba(122, 162, 247, 0.25);
+  border: 1px solid rgba(122, 162, 247, 0.70);
+  color: #ffffff;
+}
+
+.notification-row {
+  outline: none;
+}
+
+.notification-row .notification-background {
+  border-radius: 12px;
+  margin: 6px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: none;
+}
+
+.notification-row .notification-background .notification {
+  border: none;
+  border-radius: 12px;
+  padding: 8px;
+}
+
+.notification-row .notification-background .notification.critical {
+  border-left: 3px solid #f87171;
+}

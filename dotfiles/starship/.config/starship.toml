@@ -1,0 +1,44 @@
+# Starship — Prompt minimalista Twilight
+format = "$directory$git_branch$git_status$rust$nodejs$python$cmd_duration$line_break$character"
+add_newline = false
+
+[directory]
+style = "bold #f1f5f9"
+truncation_length = 3
+truncation_symbol = "…/"
+
+[git_branch]
+symbol = " "
+style = "#94a3b8"
+format = "[$symbol$branch]($style) "
+
+[git_status]
+style = "#7aa2f7"
+format = "([$all_status$ahead_behind]($style) )"
+
+[rust]
+symbol = " "
+style = "#e0af68"
+format = "[$symbol$version]($style) "
+
+[nodejs]
+symbol = " "
+style = "#73daca"
+format = "[$symbol$version]($style) "
+
+[python]
+symbol = " "
+style = "#7aa2f7"
+detect_extensions = []
+detect_files = ["pyproject.toml", "requirements.txt", "Pipfile", "setup.py", "uv.lock", ".python-version"]
+format = "[$symbol$version]($style) "
+
+[cmd_duration]
+min_time = 2000
+style = "#64748b"
+format = "[$duration]($style) "
+
+[character]
+success_symbol = "[❯](bold #7aa2f7)"
+error_symbol = "[❯](bold #f87171)"
+vimcmd_symbol = "[❮](bold #94a3b8)"

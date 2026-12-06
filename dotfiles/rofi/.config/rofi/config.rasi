@@ -1,0 +1,99 @@
+/* rofi — Spotlight Dark Glass (estilo macOS minimal) */
+configuration {
+    modi: "drun,window,run";
+    font: "Inter 11";
+    show-icons: true;
+    display-drun: "󰍉";
+    display-window: "";
+    display-run: "";
+    drun-display-format: "{name}";
+    icon-theme: "Tela-circle-black-dark";
+    hover-select: true;
+    me-select-entry: "";
+    me-accept-entry: [ MousePrimary ];
+}
+
+* {
+    bg: rgba(14, 17, 23, 0.80);
+    surface: rgba(255, 255, 255, 0.07);
+    selected: rgba(122, 162, 247, 0.20);
+    border-col: rgba(255, 255, 255, 0.14);
+    accent-border: rgba(122, 162, 247, 0.48);
+    fg: #f1f5f9;
+    muted: #94a3b8;
+    accent: #7aa2f7;
+    background-color: transparent;
+    text-color: @fg;
+}
+
+window {
+    transparency: "real";
+    location: center;
+    anchor: center;
+    y-offset: -40px;
+    background-color: @bg;
+    border: 1px;
+    border-color: @border-col;
+    border-radius: 16px;
+    width: 560px;
+    padding: 16px;
+}
+
+mainbox {
+    spacing: 12px;
+}
+
+inputbar {
+    children: [prompt, entry];
+    background-color: @surface;
+    border: 1px;
+    border-color: rgba(255, 255, 255, 0.10);
+    border-radius: 11px;
+    padding: 11px 14px;
+}
+
+prompt {
+    font: "JetBrainsMono Nerd Font Propo 13";
+    text-color: @accent;
+    margin: 0 10px 0 2px;
+}
+
+entry {
+    placeholder: "Buscar aplicación o comando…";
+    placeholder-color: @muted;
+}
+
+listview {
+    lines: 8;
+    spacing: 4px;
+    scrollbar: false;
+}
+
+element {
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px;
+    border-color: transparent;
+}
+
+element normal.normal,
+element alternate.normal {
+    background-color: transparent;
+    text-color: @fg;
+}
+
+element selected.normal {
+    background-color: @selected;
+    border: 1px;
+    border-color: @accent-border;
+    text-color: #ffffff;
+}
+
+element-icon {
+    size: 22px;
+    margin: 0 12px 0 2px;
+}
+
+element-text {
+    vertical-align: 0.5;
+}

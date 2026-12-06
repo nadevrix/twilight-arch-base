@@ -1,0 +1,68 @@
+# Theme: twilight-glass (Twilight Frosted Slate)
+
+# Main bg
+theme[main_bg]="#0d1017"
+
+# Main text color
+theme[main_fg]="#e2e8f0"
+
+# Title color for boxes
+theme[title]="#f8fafc"
+
+# Highlight color for keyboard shortcuts
+theme[hi_fg]="#7aa2f7"
+
+# Background color of selected item in processes box
+theme[selected_bg]="#242b3d"
+
+# Foreground color of selected item in processes box
+theme[selected_fg]="#ffffff"
+
+# Color of inactive/disabled text
+theme[inactive_fg]="#64748b"
+
+# Misc colors for processes box
+theme[proc_misc]="#7aa2f7"
+
+# Box outline colors
+theme[cpu_box]="#262c3a"
+theme[mem_box]="#262c3a"
+theme[net_box]="#262c3a"
+theme[proc_box]="#262c3a"
+theme[div_line]="#262c3a"
+
+# Temperature graph colors
+theme[temp_start]="#73daca"
+theme[temp_mid]="#e0af68"
+theme[temp_end]="#f7768e"
+
+# CPU graph colors
+theme[cpu_start]="#64748b"
+theme[cpu_mid]="#7aa2f7"
+theme[cpu_end]="#f1f5f9"
+
+# Mem/Disk meters
+theme[free_start]="#475569"
+theme[free_mid]="#94a3b8"
+theme[free_end]="#f1f5f9"
+
+theme[cached_start]="#475569"
+theme[cached_mid]="#7dcfff"
+theme[cached_end]="#e2e8f0"
+
+theme[available_start]="#475569"
+theme[available_mid]="#73daca"
+theme[available_end]="#e2e8f0"
+
+theme[used_start]="#475569"
+theme[used_mid]="#7aa2f7"
+theme[used_end]="#f7768e"
+
+# Download / Upload graph colors
+theme[download_start]="#475569"
+theme[download_mid]="#7dcfff"
+theme[download_end]="#f1f5f9"
+
+theme[upload_start]="#475569"
+theme[upload_mid]="#7aa2f7"
+theme[upload_end]="#c0caf5"

@@ -1,0 +1,14 @@
+[Unit]
+Description=Capar potencia CPU (RAPL 12W/22W/30W) para cargador de 40W
+# Corre tras cargar módulos y ANTES de thermald para evitar "NO RAPL sysfs present".
+# Al despertar de suspender, lo re-aplica /usr/lib/systemd/system-sleep/rapl-cap
+# (sin RemainAfterExit=yes ni suspend.target para no quedar bloqueado como active).
+After=systemd-modules-load.service
+Before=thermald.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/rapl-cap.sh
+
+[Install]
+WantedBy=multi-user.target

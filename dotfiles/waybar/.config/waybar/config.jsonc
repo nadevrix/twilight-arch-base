@@ -1,0 +1,104 @@
+// Waybar — barra superior Twilight Frosted Glass
+{
+    "layer": "top",
+    "position": "top",
+    "height": 32,
+    "spacing": 4,
+    "margin-top": 6,
+    "margin-left": 10,
+    "margin-right": 10,
+    "modules-left": ["hyprland/workspaces", "hyprland/window"],
+    "modules-center": ["clock", "mpris"],
+    "modules-right": [
+        "tray",
+        "pulseaudio",
+        "temperature",
+        "cpu",
+        "memory",
+        "battery",
+        "network",
+        "custom/notification",
+        "custom/power"
+    ],
+
+    "hyprland/workspaces": {
+        "format": "{id}",
+        "on-click": "activate"
+    },
+    "hyprland/window": {
+        "max-length": 34,
+        "separate-outputs": true
+    },
+    "clock": {
+        "format": "{:%a %d %b  ·  %H:%M}",
+        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
+    },
+    "mpris": {
+        "format": "  {title}",
+        "format-paused": "  {title}",
+        "max-length": 22,
+        "tooltip-format": "{player}: {artist} — {title}"
+    },
+    "temperature": {
+        "critical-threshold": 85,
+        "interval": 3,
+        "format": " {temperatureC}°",
+        "format-critical": " {temperatureC}°",
+        "tooltip-format": "CPU {temperatureC}°C"
+    },
+    "cpu": {
+        "format": " {usage}%",
+        "interval": 3
+    },
+    "memory": {
+        "format": " {percentage}%",
+        "tooltip-format": "{used:0.1f}G / {total:0.1f}G"
+    },
+    "battery": {
+        "states": { "warning": 25, "critical": 10 },
+        "format": "{icon} {capacity}%",
+        "format-charging": " {capacity}%",
+        "format-icons": ["", "", "", "", ""]
+    },
+    "network": {
+        "format-wifi": "  {essid}",
+        "format-ethernet": "󰈀  {ipaddr}",
+        "format-disconnected": "󰖪  offline",
+        "max-length": 16,
+        "tooltip-format-wifi": "{essid} · {signalStrength}% · {ipaddr}",
+        "on-click": "kitty -e nmtui"
+    },
+    "pulseaudio": {
+        "format": "{icon}  {volume}%",
+        "format-muted": "󰖁  mute",
+        "format-icons": { "default": ["", "", ""] },
+        "on-click": "pavucontrol"
+    },
+    "tray": { "icon-size": 15, "spacing": 8 },
+    "custom/notification": {
+        "tooltip": false,
+        "format": "{icon}",
+        "format-icons": {
+            "notification": "",
+            "none": "",
+            "dnd-notification": "",
+            "dnd-none": "",
+            "inhibited-notification": "",
+            "inhibited-none": "",
+            "dnd-inhibited-notification": "",
+            "dnd-inhibited-none": ""
+        },
+        "return-type": "json",
+        "exec-if": "which swaync-client",
+        "exec": "swaync-client -swb",
+        "on-click": "swaync-client -t -sw",
+        "on-click-right": "swaync-client -d -sw",
+        "escape": true
+    },
+    "custom/power": {
+        "format": "",
+        "tooltip": true,
+        "tooltip-format": "Power & session menu (Super+X)",
+        "on-click": "$HOME/.local/bin/power-menu"
+    }
+}

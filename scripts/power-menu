@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# Menú rápido de sesión, wallpaper y energía en Rofi (Super+X o botón Power en Waybar)
+set -euo pipefail
+
+op_lock="  Lock"
+op_suspend="  Suspend"
+op_wall="  Wallpaper"
+op_logout="  Log Out"
+op_reboot="  Reboot"
+op_power="  Power Off"
+
+chosen=$(printf "%s\n%s\n%s\n%s\n%s\n%s\n" \
+    "$op_lock" "$op_suspend" "$op_wall" "$op_logout" "$op_reboot" "$op_power" \
+    | rofi -dmenu -i -p "" -theme-str 'window { width: 320px; } listview { lines: 6; } entry { placeholder: "System action…"; }') || exit 0
+
+case "$chosen" in
+    "$op_lock")
+        exec hyprlock
+        ;;
+    "$op_suspend")
+        systemctl suspend
+        ;;
+    "$op_wall")
+        mapfile -t walls < <(find "$HOME/.local/share/wallpapers" "$HOME/Pictures/wallpapers" -maxdepth 1 -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' \) 2>/dev/null | sort -u)
+        if [[ ${#walls[@]} -eq 0 ]]; then
+            notify-send "Wallpaper" "No images found in ~/.local/share/wallpapers"
+            exit 0
+        fi
+        pick=$(printf '%s\n' "${walls[@]}" | rofi -dmenu -i -p "" -theme-str 'window { width: 540px; } listview { lines: 8; } entry { placeholder: "Select wallpaper…"; }') || exit 0
+        [[ -n "$pick" ]] || exit 0
+        hyprctl hyprpaper wallpaper ",$pick" >/dev/null 2>&1 || true
+        ;;
+    "$op_logout")
+        hyprctl dispatch 'hl.dsp.exit()'
+        ;;
+    "$op_reboot")
+        systemctl reboot
+        ;;
+    "$op_power")
+        systemctl poweroff
+        ;;
+esac
