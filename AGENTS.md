@@ -27,7 +27,11 @@ Install base packages from `packages/core-desktop.txt` (and `packages/optional-t
 5. Check **CopyQ auto-paste**: append `system/optimization/copyq-autopaste.command.ini` to `~/.config/copyq/copyq-commands.ini` while `copyq` is stopped (replacing `__HOME__` with the user's `$HOME`).
 
 ## 4. System-Level Optimizations & Login (Ask User Before `sudo`)
-- **Universal (`system/optimization/apply-universal.sh`)**: installs `zram-generator` (`zstd`, full RAM size, `vm.swappiness=180`), `/etc/chromium-flags.conf` (`--ozone-platform-hint=auto` for Wayland screen sharing), UPower clean shutdown at `5%` (laptops only), and enables `systemd-oomd`.
+- **Universal (`system/optimization/apply-universal.sh`)**: installs `zram-generator` (`zstd`, full RAM size, `vm.swappiness=180`), `/etc/chromium-flags.conf` (`--ozone-platform-hint=auto` for Wayland screen sharing), UPower clean shutdown at `5%` (laptops only), `systemd-journald` cap (`SystemMaxUse=150M`), enables `systemd-oomd`, and enables weekly `fstrim.timer` when an SSD/NVMe is present.
+- **Kernel sleep, Intel PSR & pacman checks (evaluate per machine)**:
+  - Check `cat /sys/power/mem_sleep`: if `[s2idle]` causes battery drain or wake hangs and `deep` is listed, consider adding `mem_sleep_default=deep` to the bootloader cmdline after testing S3 wake.
+  - On Intel GPUs (`i915`) experiencing display flicker or micro-freezes, evaluate `i915.enable_psr=0`.
+  - Enable `ParallelDownloads = 5` in `/etc/pacman.conf` if still commented out.
 - **Login (`system/greetd/apply-greetd.sh`)**: replaces heavy Xorg display managers (SDDM/GDM/LightDM) with lightweight Wayland `greetd` + `greetd-regreet` + `cage` and unlocks `gnome-keyring` via PAM. Verify `XKB_DEFAULT_LAYOUT` in `system/greetd/launch-regreet.sh` matches the user's keyboard.
 - **Optional hardware (`system/optional-hardware/`)**: ONLY suggest `intel-rapl` if the laptop suffers thermal throttling or power-adapter brownouts, and `hp-alc236-audio` ONLY if Realtek speakers stay muted on boot.
 - **Optional repos (`docs/blackarch-y-repos.md`)**: Do NOT enable `[blackarch]`, `[multilib]` (x86 32-bit), or third-party `x86-64-v3` repos automatically. Only follow `docs/blackarch-y-repos.md` when explicitly requested (verify `strap.sh` checksum live, install individual BlackArch packages selectively, never install the `blackarch` meta-package, and never install sensitive AUR binaries without reviewing `PKGBUILD`).

@@ -19,10 +19,11 @@ Base limpia, ligera y documentada para **Arch Linux + Hyprland (Lua v0.57+)** co
 - **Productividad Wayland**:
   - **CopyQ + `wtype`**: historial con miniaturas (`Super+V`) y auto-pegado directo al pulsar `Enter`.
   - **Chromium Wayland**: flag `--ozone-platform-hint=auto` para compartir pantalla correctamente vía `xdg-desktop-portal-hyprland`.
-- **Optimización de RAM y energía**:
+- **Optimización de RAM, disco y energía**:
   - `zram` con compresión `zstd` + `vm.swappiness=180`.
   - `systemd-oomd` aislado solo a `app.slice` (no mata el compositor).
   - Apagado limpio de UPower al `5%` en laptops para evitar descargas profundas.
+  - `fstrim.timer` semanal en SSD/NVMe y límite `SystemMaxUse=150M` en `systemd-journald`.
 - **Capas opcionales documentadas**: guía paso a paso para conectar **[BlackArch](docs/blackarch-y-repos.md)** de forma selectiva (sin meta-paquetes de 50 GB), habilitar **`[multilib]` (x86 32-bit)** o evaluar **`x86-64-v3`**.
 
 ---
@@ -92,6 +93,6 @@ Clona el repo y pídele a tu IA (Claude Code, Codex, Antigravity, etc.):
 ├── packages/                   # core-desktop.txt (base mínima) y optional-tools.txt (CLI/navegadores)
 ├── scripts/                    # power-menu, kill-active-tree, rofi-kill, ptmouse.py, copyq-autopaste
 ├── system/greetd/              # ReGreet + Cage + PAM (gnome-keyring)
-├── system/optimization/        # zram + swappiness=180, oomd app.slice, UPower 5%, Chromium Wayland
+├── system/optimization/        # zram + swappiness=180, oomd app.slice, UPower 5%, journald 150M, fstrim, Chromium Wayland
 └── system/optional-hardware/   # Fixes opcionales aislados (Intel RAPL / Realtek ALC236)
 ```

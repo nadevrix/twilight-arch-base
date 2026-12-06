@@ -28,4 +28,27 @@ fi
 echo "==> 4. systemd-oomd"
 systemctl enable --now systemd-oomd.service || true
 
+echo "==> 5. systemd-journald size limit (150M)"
+install -D -m 644 "$SCRIPT_DIR/60-journal-size.conf" /etc/systemd/journald.conf.d/60-journal-size.conf
+systemctl restart systemd-journald.service || true
+journalctl --vacuum-size=150M || true
+
+has_ssd=0
+for rot in /sys/block/*/queue/rotational; do
+    dev="${rot%/queue/rotational}"
+    dev="${dev##*/}"
+    case "$dev" in zram*|loop*|ram*) continue ;; esac
+    if [[ -f "$rot" ]] && grep -qx '0' "$rot"; then
+        has_ssd=1
+        break
+    fi
+done
+
+if (( has_ssd )); then
+    echo "==> 6. SSD/NVMe detected: enabling weekly fstrim.timer"
+    systemctl enable --now fstrim.timer || true
+else
+    echo "==> 6. No SSD/NVMe rotational=0 disk detected: skipping fstrim.timer"
+fi
+
 echo "Done. Also copy 50-app-slice-oomd.conf to ~/.config/systemd/user/app.slice.d/50-oomd.conf (done by install.sh)."
