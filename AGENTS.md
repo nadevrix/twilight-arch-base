@@ -30,6 +30,7 @@ Install base packages from `packages/core-desktop.txt` (and `packages/optional-t
 - **Universal (`system/optimization/apply-universal.sh`)**: installs `zram-generator` (`zstd`, full RAM size, `vm.swappiness=180`), `/etc/chromium-flags.conf` (`--ozone-platform-hint=auto` for Wayland screen sharing), UPower clean shutdown at `5%` (laptops only), and enables `systemd-oomd`.
 - **Login (`system/greetd/apply-greetd.sh`)**: replaces heavy Xorg display managers (SDDM/GDM/LightDM) with lightweight Wayland `greetd` + `greetd-regreet` + `cage` and unlocks `gnome-keyring` via PAM. Verify `XKB_DEFAULT_LAYOUT` in `system/greetd/launch-regreet.sh` matches the user's keyboard.
 - **Optional hardware (`system/optional-hardware/`)**: ONLY suggest `intel-rapl` if the laptop suffers thermal throttling or power-adapter brownouts, and `hp-alc236-audio` ONLY if Realtek speakers stay muted on boot.
+- **Optional repos (`docs/blackarch-y-repos.md`)**: Do NOT enable `[blackarch]`, `[multilib]` (x86 32-bit), or third-party `x86-64-v3` repos automatically. Only follow `docs/blackarch-y-repos.md` when explicitly requested (verify `strap.sh` checksum live, install individual BlackArch packages selectively, never install the `blackarch` meta-package, and never install sensitive AUR binaries without reviewing `PKGBUILD`).
 
 ## 5. Verification Before Finishing
 - Run `Hyprland --verify-config` (expect `config ok`) and `hyprctl configerrors` (expect empty output).
