@@ -119,7 +119,10 @@ local mod = "SUPER"
 
 hl.bind(mod .. " + RETURN",         hl.dsp.exec_cmd("kitty"))
 hl.bind(mod .. " + Q",              hl.dsp.window.close())
+hl.bind(mod .. " + SHIFT + Q",      hl.dsp.exec_cmd(bin .. "/kill-active-tree"))
 hl.bind(mod .. " + D",              hl.dsp.exec_cmd("rofi -show drun"))
+hl.bind(mod .. " + R",              hl.dsp.exec_cmd("rofi -show run"))
+hl.bind(mod .. " + K",              hl.dsp.exec_cmd(bin .. "/rofi-kill"))
 hl.bind(mod .. " + TAB",            hl.dsp.exec_cmd("rofi -show window"))
 hl.bind(mod .. " + E",              hl.dsp.exec_cmd("thunar"))
 hl.bind(mod .. " + B",              hl.dsp.exec_cmd("firefox"))

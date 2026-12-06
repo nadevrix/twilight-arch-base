@@ -16,6 +16,8 @@ fi
 install -m 755 "$REPO_ROOT/scripts/power-menu" "$HOME/.local/bin/power-menu"
 install -m 755 "$REPO_ROOT/scripts/ptmouse.py" "$HOME/.local/bin/ptmouse.py"
 install -m 755 "$REPO_ROOT/scripts/copyq-autopaste.sh" "$HOME/.local/bin/copyq-autopaste.sh"
+install -m 755 "$REPO_ROOT/scripts/kill-active-tree" "$HOME/.local/bin/kill-active-tree"
+install -m 755 "$REPO_ROOT/scripts/rofi-kill" "$HOME/.local/bin/rofi-kill"
 install -m 644 "$REPO_ROOT/system/optimization/50-app-slice-oomd.conf" "$HOME/.config/systemd/user/app.slice.d/50-oomd.conf"
 
 echo "==> Auto-detecting local user profile & hardware paths"

@@ -48,9 +48,9 @@ Clona el repo y pídele a tu IA (Claude Code, Codex, Antigravity, etc.):
    sudo ./system/greetd/apply-greetd.sh
    ```
 4. **Revisar atajos principales (`Super` = tecla Windows)**:
-   - `Super+Enter` terminal · `Super+S` terminal desplegable · `Super+D` apps · `Super+Tab` ventanas
+   - `Super+Enter` terminal · `Super+S` terminal desplegable · `Super+D` apps · `Super+R` comandos · `Super+Tab` ventanas
    - `Super+V` portapapeles · `Super+N` centro de control · `Super+L` bloquear · `Super+X` energía/wallpaper
-   - `Print` captura región · `Shift+Print` captura completa · `Super+Q` cerrar · `Super+Space` flotar
+   - `Print` captura región · `Shift+Print` captura completa · `Super+Q` cerrar · `Super+Shift+Q` matar árbol completo · `Super+K` cerrar procesos en 2do plano · `Super+Space` flotar
 
 ---
 
